@@ -2,96 +2,197 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Калькулятор услуг</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор услуг | Алексей Дорофеев</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 500px;
-            margin: 40px auto;
-            padding: 0 20px;
-            color: #333;
-            line-height: 1.6;
+        /* Подключаем современный шрифт из Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        h1 { color: #1a1a1a; }
-        .box {
-            background: #f5f5f5;
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6; /* Мягкий серо-зеленый фон */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             padding: 20px;
-            border-radius: 8px;
+        }
+
+        .container {
+            background: #ffffff;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Красивая тень */
+            padding: 40px 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #111;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e1e4e8;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #fafafa;
+        }
+
+        input[type="number"]:focus {
+            border-color: #0066cc;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1); /* Подсветка при клике */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
             margin-top: 20px;
         }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
+
         button {
+            flex: 1; /* Кнопки одинаковой ширины */
+            padding: 14px 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* Синяя кнопка (основная) */
+        .btn-primary {
             background: #0066cc;
             color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-right: 10px;
-            margin-bottom: 10px;
         }
-        button:hover { background: #0055aa; }
-        #result {
-            font-size: 18px;
-            font-weight: bold;
-            color: #1a1a1a;
-            margin-top: 15px;
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        /* Светлая кнопка */
+        .btn-secondary {
+            background: #e6f0fa;
+            color: #0066cc;
+        }
+
+        .btn-secondary:hover {
+            background: #d0e4f7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.1);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0066cc;
+            transition: color 0.3s;
+        }
+
+        .error-text {
+            color: #d93025 !important; /* Красный цвет для ошибки */
+            font-size: 16px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Калькулятор стоимости услуг</h1>
-    <p>Введите объем работы, чтобы узнать стоимость.</p>
+    <div class="container">
+        <h1>Калькулятор стоимости</h1>
+        <p class="subtitle">Узнайте цену вашей задачи в пару кликов</p>
 
-    <div class="box">
-        <label for="amount">Количество (знаков или штук):</label>
-        <input type="number" id="amount" placeholder="Например, 5000" min="1">
-        
-        <button onclick="calculate('text')">Правка текста (70 ₽ / 1800 знаков)</button>
-        <button onclick="calculate('card')">Карточка товара (300 ₽ / шт)</button>
-        
-        <div id="result">Итоговая стоимость: —</div>
+        <label for="amount">Количество (знаков или штук)</label>
+        <input type="number" id="amount" placeholder="Введите число..." min="1">
+
+        <div class="buttons">
+            <button class="btn-primary" onclick="calculate('text')">Правка текста</button>
+            <button class="btn-secondary" onclick="calculate('card')">Карточка (шт)</button>
+        </div>
+
+        <div class="result-box">
+            <div class="result-label">Итоговая стоимость</div>
+            <div class="result-value" id="result">— ₽</div>
+        </div>
     </div>
 
     <script>
         function calculate(type) {
-            // Получаем число, которое ввел пользователь
             let amountInput = document.getElementById('amount');
             let amount = parseFloat(amountInput.value);
             let resultDiv = document.getElementById('result');
 
-            // Проверка: если поле пустое или введено не число
+            // Сброс стилей ошибки
+            resultDiv.classList.remove('error-text');
+
             if (isNaN(amount) || amount <= 0) {
-                resultDiv.innerHTML = "Пожалуйста, введите корректное число больше 0.";
-                resultDiv.style.color = "red";
+                resultDiv.innerHTML = "Введите число!";
+                resultDiv.classList.add('error-text');
                 return;
             }
 
             let total = 0;
-
-            // Логика расчета
             if (type === 'text') {
-                // Правка текста: 70 руб за каждые 1800 знаков (округляем в большую сторону)
                 let blocks = Math.ceil(amount / 1800);
                 total = blocks * 70;
             } else if (type === 'card') {
-                // Карточка: 300 руб за штуку
                 total = amount * 300;
             }
 
-            // Выводим результат
-            resultDiv.innerHTML = "Итоговая стоимость: " + total + " ₽";
-            resultDiv.style.color = "#1a1a1a";
+            // Красивое форматирование (добавляем пробел между тысячами)
+            let formattedTotal = new Intl.NumberFormat('ru-RU').format(total);
+            resultDiv.innerHTML = formattedTotal + " ₽";
         }
     </script>
 
