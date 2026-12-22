@@ -7,87 +7,103 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; }
+        body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; display: flex; min-height: 100vh; }
+        
+        /* Боковая панель */
+        .sidebar { width: 200px; background: #1a1a1a; padding: 20px; border-right: 1px solid #333; flex-shrink: 0; }
+        .sidebar h3 { font-size: 14px; color: #888; margin-bottom: 15px; text-transform: uppercase; }
+        .sidebar a { display: block; padding: 10px; color: #fff; text-decoration: none; border-radius: 6px; margin-bottom: 10px; font-size: 14px; transition: 0.2s; }
+        .sidebar a:hover { background: #333; }
+        .sidebar .active { background: #ff9800; color: #000; font-weight: 700; }
+
+        /* Основная часть */
+        .main-content { flex-grow: 1; display: flex; flex-direction: column; }
         
         /* Шапка */
-        .header { background: #1e1e1e; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #333; }
+        .header { background: #1e1e1e; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #333; }
         .nav { display: flex; gap: 10px; }
         .btn { padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; color: #fff; background: #333; transition: 0.2s; }
         .btn:hover { background: #444; }
         .btn-login { background: #4caf50; }
         .btn-reg { background: #2196f3; }
-        .btn-about { background: #ff9800; color: #000; }
         
         .search { display: flex; gap: 5px; }
         .search input { padding: 8px; border: none; border-radius: 6px; width: 180px; }
         .search button { padding: 8px 14px; background: #555; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
 
         /* Баннер */
-        .banner { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
-        .banner h1 { font-size: 36px; margin-bottom: 10px; }
-        .banner p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
+        .banner { text-align: center; padding: 50px 20px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .banner h1 { font-size: 32px; margin-bottom: 10px; }
+        .banner p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
         .banner .btn-sub { background: #ff5722; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; }
 
         /* Сетка карточек */
-        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 40px auto; padding: 0 20px; }
         .game-card { background: #1e1e1e; border-radius: 12px; overflow: hidden; transition: transform 0.2s; border: 1px solid #333; }
         .game-card:hover { transform: translateY(-5px); border-color: #555; }
-        .game-img { width: 100%; height: 150px; background: #333; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; }
+        .game-img { width: 100%; height: 130px; background: #333; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; }
         .game-info { padding: 15px; }
-        .game-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
-        .game-price { color: #4caf50; font-size: 20px; font-weight: 700; }
-        .game-old-price { color: #888; text-decoration: line-through; font-size: 14px; margin-left: 8px; }
+        .game-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+        .game-price { color: #4caf50; font-size: 18px; font-weight: 700; }
+        .game-old-price { color: #888; text-decoration: line-through; font-size: 13px; margin-left: 8px; }
     </style>
 </head>
 <body>
 
-    <!-- Шапка -->
-    <header class="header">
-        <div class="nav">
-            <a href="#" class="btn btn-login">Вход</a>
-            <a href="#" class="btn btn-reg">Регистрация</a>
-            <a href="about.html" class="btn btn-about">Обо мне</a>
-        </div>
-        <form action="https://yandex.ru/search/" method="get" target="_blank" class="search">
-            <input type="text" name="text" placeholder="Поиск...">
-            <button type="submit">Найти</button>
-        </form>
-    </header>
+    <!-- Боковая панель -->
+    <aside class="sidebar">
+        <h3>Навигация</h3>
+        <a href="index.html" class="active">Главная</a>
+        <a href="about.html">Обо мне</a>
+        <a href="calc.html">Калькулятор</a>
+    </aside>
 
-    <!-- Баннер -->
-    <section class="banner">
-        <h1>🎮 GameSALE — Скидки на игры каждый день</h1>
-        <p>Отслеживаем цены в Steam, Epic Games и GOG. Присылаем только лучшие предложения — экономьте на любимых играх.</p>
-        <a href="#" class="btn-sub">✈️ Подписаться на канал</a>
-    </section>
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="nav">
+                <a href="#" class="btn btn-login">Вход</a>
+                <a href="#" class="btn btn-reg">Регистрация</a>
+            </div>
+            <form action="https://yandex.ru/search/" method="get" target="_blank" class="search">
+                <input type="text" name="text" placeholder="Поиск...">
+                <button type="submit">Найти</button>
+            </form>
+        </header>
 
-    <!-- Карточки игр -->
-    <section class="games-grid">
-        <!-- Карточка 1 -->
-        <div class="game-card">
-            <div class="game-img">Фото игры</div>
-            <div class="game-info">
-                <div class="game-title">Название игры</div>
-                <div class="game-price">1 999 ₽ <span class="game-old-price">2 999 ₽</span></div>
+        <!-- Баннер -->
+        <section class="banner">
+            <h1>🎮 GameSALE — Скидки на игры каждый день</h1>
+            <p>Отслеживаем цены в Steam, Epic Games и GOG. Присылаем только лучшие предложения — экономьте на любимых играх.</p>
+            <a href="#" class="btn-sub">✈️ Подписаться на канал</a>
+        </section>
+
+        <!-- Карточки игр -->
+        <section class="games-grid">
+            <div class="game-card">
+                <div class="game-img">Фото игры</div>
+                <div class="game-info">
+                    <div class="game-title">Название игры</div>
+                    <div class="game-price">1 999 ₽ <span class="game-old-price">2 999 ₽</span></div>
+                </div>
             </div>
-        </div>
-        <!-- Карточка 2 -->
-        <div class="game-card">
-            <div class="game-img">Фото игры</div>
-            <div class="game-info">
-                <div class="game-title">Название игры</div>
-                <div class="game-price">999 ₽ <span class="game-old-price">1 499 ₽</span></div>
+            <div class="game-card">
+                <div class="game-img">Фото игры</div>
+                <div class="game-info">
+                    <div class="game-title">Название игры</div>
+                    <div class="game-price">999 ₽ <span class="game-old-price">1 499 ₽</span></div>
+                </div>
             </div>
-        </div>
-        <!-- Карточка 3 -->
-        <div class="game-card">
-            <div class="game-img">Фото игры</div>
-            <div class="game-info">
-                <div class="game-title">Название игры</div>
-                <div class="game-price">1 299 ₽ <span class="game-old-price">2 199 ₽</span></div>
+            <div class="game-card">
+                <div class="game-img">Фото игры</div>
+                <div class="game-info">
+                    <div class="game-title">Название игры</div>
+                    <div class="game-price">1 299 ₽ <span class="game-old-price">2 199 ₽</span></div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
 </body>
 </html>
