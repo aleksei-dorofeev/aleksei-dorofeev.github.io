@@ -9,17 +9,14 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; display: flex; min-height: 100vh; }
         
-        /* Боковая панель */
         .sidebar { width: 200px; background: #1a1a1a; padding: 20px; border-right: 1px solid #333; flex-shrink: 0; }
         .sidebar h3 { font-size: 14px; color: #888; margin-bottom: 15px; text-transform: uppercase; }
         .sidebar a { display: block; padding: 10px; color: #fff; text-decoration: none; border-radius: 6px; margin-bottom: 10px; font-size: 14px; transition: 0.2s; }
         .sidebar a:hover { background: #333; }
         .sidebar .active { background: #ff9800; color: #000; font-weight: 700; }
 
-        /* Основная часть */
         .main-content { flex-grow: 1; display: flex; flex-direction: column; }
         
-        /* Шапка */
         .header { background: #1e1e1e; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #333; }
         .nav { display: flex; gap: 10px; }
         .btn { padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; color: #fff; background: #333; transition: 0.2s; }
@@ -31,19 +28,16 @@
         .search input { padding: 8px; border: none; border-radius: 6px; width: 180px; }
         .search button { padding: 8px 14px; background: #555; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
 
-        /* Баннер */
         .banner { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
         .banner h1 { font-size: 32px; margin-bottom: 10px; }
         .banner p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
         .banner .btn-sub { background: #ff5722; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; }
 
-        /* Фильтры */
         .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px auto; max-width: 1100px; padding: 0 20px; }
         .filter-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #555; background: #1e1e1e; color: #fff; cursor: pointer; transition: 0.2s; font-size: 14px; }
         .filter-btn:hover { background: #333; }
         .filter-btn.active { background: #ff9800; color: #000; font-weight: 700; border-color: #ff9800; }
 
-        /* Сетка карточек */
         .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 20px auto 40px; padding: 0 20px; width: 100%; }
         .game-card { display: block; text-decoration: none; color: inherit; background: #1e1e1e; border-radius: 12px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #333; }
         .game-card:hover { transform: translateY(-5px); border-color: #555; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
@@ -53,11 +47,23 @@
         .game-price { color: #4caf50; font-size: 18px; font-weight: 700; }
         .game-old-price { color: #888; text-decoration: line-through; font-size: 13px; margin-left: 8px; }
         .game-genre { font-size: 12px; color: #888; margin-top: 5px; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #333; display: flex; gap: 10px; overflow-x: auto; padding: 10px; align-items: center; }
+            .sidebar h3 { display: none; }
+            .sidebar a { margin-bottom: 0; white-space: nowrap; }
+            .banner { padding: 25px 15px; }
+            .banner h1 { font-size: 24px; }
+            .games-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .games-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Боковая панель -->
     <aside class="sidebar">
         <h3>Навигация</h3>
         <a href="index.html" class="active">Главная</a>
@@ -65,9 +71,7 @@
         <a href="calc.html">Калькулятор</a>
     </aside>
 
-    <!-- Основной контент -->
     <div class="main-content">
-        <!-- Шапка -->
         <header class="header">
             <div class="nav">
                 <a href="#" class="btn btn-login">Вход</a>
@@ -79,26 +83,26 @@
             </form>
         </header>
 
-        <!-- Баннер -->
         <section class="banner">
             <h1>🎮 GameSALE — Скидки на игры каждый день</h1>
             <p>Отслеживаем цены в Steam, Epic Games и GOG. Присылаем только лучшие предложения — экономьте на любимых играх.</p>
             <a href="https://t.me/aleksei_steam_bot" target="_blank" class="btn-sub">✈️ Подписаться на канал</a>
         </section>
 
-        <!-- Фильтры -->
         <div class="filters">
             <button class="filter-btn active" onclick="filterGames('all', this)">Все</button>
             <button class="filter-btn" onclick="filterGames('rpg', this)">RPG</button>
             <button class="filter-btn" onclick="filterGames('action', this)">Экшен</button>
             <button class="filter-btn" onclick="filterGames('strategy', this)">Стратегии</button>
             <button class="filter-btn" onclick="filterGames('indie', this)">Инди</button>
+            <button class="filter-btn" onclick="filterGames('horror', this)">Хоррор</button>
+            <button class="filter-btn" onclick="filterGames('racing', this)">Гонки</button>
+            <button class="filter-btn" onclick="filterGames('adventure', this)">Приключения</button>
         </div>
 
-        <!-- Сетка карточек -->
         <section class="games-grid" id="gamesGrid">
-            <!-- Игра 1 -->
-            <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/" target="_blank" class="game-card" data-genre="rpg action">
+            <!-- 1 -->
+            <a href="calc.html?game=Cyberpunk%202077&price=1999" class="game-card" data-genre="rpg action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Cyberpunk 2077</div>
@@ -106,9 +110,8 @@
                     <div class="game-genre">RPG / Экшен</div>
                 </div>
             </a>
-
-            <!-- Игра 2 -->
-            <a href="https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/" target="_blank" class="game-card" data-genre="rpg">
+            <!-- 2 -->
+            <a href="calc.html?game=The%20Witcher%203&price=999" class="game-card" data-genre="rpg">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg" alt="The Witcher 3" class="game-img">
                 <div class="game-info">
                     <div class="game-title">The Witcher 3: Wild Hunt</div>
@@ -116,9 +119,8 @@
                     <div class="game-genre">RPG</div>
                 </div>
             </a>
-
-            <!-- Игра 3 -->
-            <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" target="_blank" class="game-card" data-genre="action">
+            <!-- 3 -->
+            <a href="calc.html?game=Red%20Dead%20Redemption%202&price=2499" class="game-card" data-genre="action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Red Dead Redemption 2</div>
@@ -126,9 +128,8 @@
                     <div class="game-genre">Экшен</div>
                 </div>
             </a>
-
-            <!-- Игра 4 -->
-            <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="game-card" data-genre="rpg action">
+            <!-- 4 -->
+            <a href="calc.html?game=ELDEN%20RING&price=2799" class="game-card" data-genre="rpg action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring" class="game-img">
                 <div class="game-info">
                     <div class="game-title">ELDEN RING</div>
@@ -136,9 +137,8 @@
                     <div class="game-genre">RPG / Экшен</div>
                 </div>
             </a>
-
-            <!-- Игра 5 -->
-            <a href="https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/" target="_blank" class="game-card" data-genre="strategy">
+            <!-- 5 -->
+            <a href="calc.html?game=Civilization%20VI&price=499" class="game-card" data-genre="strategy">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/289070/header.jpg" alt="Civilization VI" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Sid Meier's Civilization VI</div>
@@ -146,9 +146,8 @@
                     <div class="game-genre">Стратегия</div>
                 </div>
             </a>
-
-            <!-- Игра 6 -->
-            <a href="https://store.steampowered.com/app/588650/Dead_Cells/" target="_blank" class="game-card" data-genre="indie action">
+            <!-- 6 -->
+            <a href="calc.html?game=Dead%20Cells&price=399" class="game-card" data-genre="indie action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg" alt="Dead Cells" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Dead Cells</div>
@@ -156,16 +155,67 @@
                     <div class="game-genre">Инди / Экшен</div>
                 </div>
             </a>
+            <!-- 7 GTA V -->
+            <a href="calc.html?game=GTA%20V&price=1499" class="game-card" data-genre="action racing">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Grand Theft Auto V</div>
+                    <div class="game-price">1 499 ₽ <span class="game-old-price">2 999 ₽</span></div>
+                    <div class="game-genre">Экшен / Гонки</div>
+                </div>
+            </a>
+            <!-- 8 -->
+            <a href="calc.html?game=Resident%20Evil%204&price=2199" class="game-card" data-genre="horror action">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg" alt="Resident Evil 4" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Resident Evil 4</div>
+                    <div class="game-price">2 199 ₽ <span class="game-old-price">4 499 ₽</span></div>
+                    <div class="game-genre">Хоррор / Экшен</div>
+                </div>
+            </a>
+            <!-- 9 -->
+            <a href="calc.html?game=Forza%20Horizon%205&price=2999" class="game-card" data-genre="racing">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg" alt="Forza Horizon 5" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Forza Horizon 5</div>
+                    <div class="game-price">2 999 ₽ <span class="game-old-price">4 999 ₽</span></div>
+                    <div class="game-genre">Гонки</div>
+                </div>
+            </a>
+            <!-- 10 -->
+            <a href="calc.html?game=Hogwarts%20Legacy&price=2499" class="game-card" data-genre="adventure rpg">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg" alt="Hogwarts Legacy" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Hogwarts Legacy</div>
+                    <div class="game-price">2 499 ₽ <span class="game-old-price">4 999 ₽</span></div>
+                    <div class="game-genre">Приключения / RPG</div>
+                </div>
+            </a>
+            <!-- 11 -->
+            <a href="calc.html?game=Stardew%20Valley&price=299" class="game-card" data-genre="indie adventure">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg" alt="Stardew Valley" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Stardew Valley</div>
+                    <div class="game-price">299 ₽ <span class="game-old-price">499 ₽</span></div>
+                    <div class="game-genre">Инди / Приключения</div>
+                </div>
+            </a>
+            <!-- 12 -->
+            <a href="calc.html?game=DOOM%20Eternal&price=999" class="game-card" data-genre="action horror">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg" alt="DOOM Eternal" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">DOOM Eternal</div>
+                    <div class="game-price">999 ₽ <span class="game-old-price">2 499 ₽</span></div>
+                    <div class="game-genre">Экшен / Хоррор</div>
+                </div>
+            </a>
         </section>
     </div>
 
     <script>
         function filterGames(genre, btn) {
-            // Обновляем активную кнопку
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            // Показываем/скрываем карточки
             document.querySelectorAll('.game-card').forEach(card => {
                 if (genre === 'all' || card.dataset.genre.includes(genre)) {
                     card.style.display = 'block';
@@ -175,6 +225,5 @@
             });
         }
     </script>
-
 </body>
 </html>
