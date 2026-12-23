@@ -232,6 +232,24 @@
 
 
 		<script>
+			        // Автоподстановка данных из URL при загрузке страницы
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const game = urlParams.get('game');
+            const price = urlParams.get('price');
+
+            if (game && price) {
+                const serviceInput = document.querySelector('input[name="service"]');
+                const messageInput = document.querySelector('textarea[name="message"]');
+                
+                if (serviceInput) {
+                    serviceInput.value = 'Покупка игры: ' + game + ' (' + price + ' ₽)';
+                }
+                if (messageInput) {
+                    messageInput.value = 'Хочу купить ' + game + ' со скидкой. Цена: ' + price + ' ₽';
+                }
+            }
+        };
 			function calculate(type) {
 			let amountInput = document.getElementById('amount');
 			let amount = parseFloat(amountInput.value);
