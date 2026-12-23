@@ -240,5 +240,32 @@
             </a>
         </section>
 
+    <!-- Модальное окно Входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход</h2>
+            <form onsubmit="event.preventDefault(); alert('Вход пока в разработке!'); closeModal('loginModal');">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-submit-login">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно Регистрации -->
+    <div id="regModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('regModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form onsubmit="event.preventDefault(); alert('Регистрация пока в разработке!'); closeModal('regModal');">
+                <input type="text" placeholder="Имя пользователя" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-submit-reg">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
 </body>
 </html>
