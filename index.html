@@ -46,6 +46,58 @@
         .game-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
         .game-price { color: #4caf50; font-size: 18px; font-weight: 700; }
         .game-old-price { color: #888; text-decoration: line-through; font-size: 13px; margin-left: 8px; }
+        
+                /* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* Панель сверху, контент снизу */
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #333;
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;
+                padding: 10px;
+                align-items: center;
+            }
+            .sidebar h3 { display: none; } /* Скрываем заголовок "Навигация" */
+            .sidebar a { margin-bottom: 0; white-space: nowrap; }
+            .banner { padding: 30px 15px; }
+            .banner h1 { font-size: 22px; }
+            .banner p { font-size: 14px; }
+            .games-grid { grid-template-columns: repeat(2, 1fr); } /* 2 карточки в ряд */
+        }
+
+        @media (max-width: 480px) {
+            .games-grid { grid-template-columns: 1fr; } /* На очень узких — 1 колонка */
+        }/* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* Панель сверху, контент снизу */
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #333;
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;
+                padding: 10px;
+                align-items: center;
+            }
+            .sidebar h3 { display: none; } /* Скрываем заголовок "Навигация" */
+            .sidebar a { margin-bottom: 0; white-space: nowrap; }
+            .banner { padding: 30px 15px; }
+            .banner h1 { font-size: 22px; }
+            .banner p { font-size: 14px; }
+            .games-grid { grid-template-columns: repeat(2, 1fr); } /* 2 карточки в ряд */
+        }
+
+        @media (max-width: 480px) {
+            .games-grid { grid-template-columns: 1fr; } /* На очень узких — 1 колонка */
+        }
     </style>
 </head>
 <body>
