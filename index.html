@@ -37,136 +37,23 @@
         .banner p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
         .banner .btn-sub { background: #ff5722; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; }
 
+        /* Фильтры */
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px auto; max-width: 1100px; padding: 0 20px; }
+        .filter-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #555; background: #1e1e1e; color: #fff; cursor: pointer; transition: 0.2s; font-size: 14px; }
+        .filter-btn:hover { background: #333; }
+        .filter-btn.active { background: #ff9800; color: #000; font-weight: 700; border-color: #ff9800; }
+
         /* Сетка карточек */
-        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-        .game-card { background: #1e1e1e; border-radius: 12px; overflow: hidden; transition: transform 0.2s; border: 1px solid #333; }
-        .game-card:hover { transform: translateY(-5px); border-color: #555; }
-        .game-img { width: 100%; height: 130px; background: #333; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 20px auto 40px; padding: 0 20px; width: 100%; }
+        .game-card { display: block; text-decoration: none; color: inherit; background: #1e1e1e; border-radius: 12px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #333; }
+        .game-card:hover { transform: translateY(-5px); border-color: #555; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+        .game-img { width: 100%; height: 140px; object-fit: cover; display: block; }
         .game-info { padding: 15px; }
         .game-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
         .game-price { color: #4caf50; font-size: 18px; font-weight: 700; }
         .game-old-price { color: #888; text-decoration: line-through; font-size: 13px; margin-left: 8px; }
-        
-        /* Адаптивность для телефонов */
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column; /* Панель сверху, контент снизу */
-            }
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid #333;
-                display: flex;
-                gap: 10px;
-                overflow-x: auto;
-                padding: 10px;
-                align-items: center;
-            }
-            .sidebar h3 { display: none; } /* Скрываем заголовок "Навигация" */
-            .sidebar a { margin-bottom: 0; white-space: nowrap; }
-            .banner { padding: 30px 15px; }
-            .banner h1 { font-size: 22px; }
-            .banner p { font-size: 14px; }
-            .games-grid { grid-template-columns: repeat(2, 1fr); } /* 2 карточки в ряд */
-        }
-
-        @media (max-width: 480px) {
-            .games-grid { grid-template-columns: 1fr; } /* На очень узких — 1 колонка */
-        }/* Адаптивность для телефонов */
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column; /* Панель сверху, контент снизу */
-            }
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid #333;
-                display: flex;
-                gap: 10px;
-                overflow-x: auto;
-                padding: 10px;
-                align-items: center;
-            }
-            .sidebar h3 { display: none; } /* Скрываем заголовок "Навигация" */
-            .sidebar a { margin-bottom: 0; white-space: nowrap; }
-            .banner { padding: 30px 15px; }
-            .banner h1 { font-size: 22px; }
-            .banner p { font-size: 14px; }
-            .games-grid { grid-template-columns: repeat(2, 1fr); } /* 2 карточки в ряд */
-        }
-
-        @media (max-width: 480px) {
-            .games-grid { grid-template-columns: 1fr; } /* На очень узких — 1 колонка */
-        }
-        
-        /* Модальные окна */
-        .modal {
-            display: none; /* Скрыто по умолчанию */
-            position: fixed;
-            z-index: 1000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.7);
-            align-items: center;
-            justify-content: center;
-        }
-        .modal.active { display: flex; } /* Показываем при активации */
-
-        .modal-content {
-            background: #1e1e1e;
-            padding: 30px;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            border: 1px solid #444;
-            position: relative;
-            color: #fff;
-        }
-        .modal-content h2 {
-            margin-bottom: 20px;
-            font-size: 22px;
-            color: #fff;
-            text-align: center;
-        }
-        .modal-content input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border: 1px solid #555;
-            background: #2c2c2c;
-            color: #fff;
-            font-size: 14px;
-        }
-        .modal-content input:focus {
-            outline: none;
-            border-color: #2196f3;
-        }
-        .modal-content button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-submit-login { background: #4caf50; color: #fff; }
-        .btn-submit-reg { background: #2196f3; color: #fff; }
-        .modal-content button:hover { opacity: 0.9; }
-
-        .close-btn {
-            position: absolute;
-            top: 10px; right: 15px;
-            font-size: 24px;
-            cursor: pointer;
-            color: #aaa;
-        }
-        .close-btn:hover { color: #fff; }
+        .game-genre { font-size: 12px; color: #888; margin-top: 5px; }
     </style>
-
 </head>
 <body>
 
@@ -183,8 +70,8 @@
         <!-- Шапка -->
         <header class="header">
             <div class="nav">
-                <a href="#" class="btn btn-login" onclick="openModal('loginModal'); return false;">Вход</a>
-                <a href="#" class="btn btn-reg" onclick="openModal('regModal'); return false;">Регистрация</a>
+                <a href="#" class="btn btn-login">Вход</a>
+                <a href="#" class="btn btn-reg">Регистрация</a>
             </div>
             <form action="https://yandex.ru/search/" method="get" target="_blank" class="search">
                 <input type="text" name="text" placeholder="Поиск...">
@@ -196,89 +83,98 @@
         <section class="banner">
             <h1>🎮 GameSALE — Скидки на игры каждый день</h1>
             <p>Отслеживаем цены в Steam, Epic Games и GOG. Присылаем только лучшие предложения — экономьте на любимых играх.</p>
-            <a href="#" class="btn-sub">✈️ Подписаться на канал</a>
+            <a href="https://t.me/aleksei_steam_bot" target="_blank" class="btn-sub">✈️ Подписаться на канал</a>
         </section>
 
-        <!-- Карточки игр -->
-                <!-- Карточки игр -->
-        <section class="games-grid">
-            <!-- Карточка 1: Cyberpunk 2077 -->
-            <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/" target="_blank" class="game-card">
+        <!-- Фильтры -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterGames('all', this)">Все</button>
+            <button class="filter-btn" onclick="filterGames('rpg', this)">RPG</button>
+            <button class="filter-btn" onclick="filterGames('action', this)">Экшен</button>
+            <button class="filter-btn" onclick="filterGames('strategy', this)">Стратегии</button>
+            <button class="filter-btn" onclick="filterGames('indie', this)">Инди</button>
+        </div>
+
+        <!-- Сетка карточек -->
+        <section class="games-grid" id="gamesGrid">
+            <!-- Игра 1 -->
+            <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/" target="_blank" class="game-card" data-genre="rpg action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Cyberpunk 2077</div>
                     <div class="game-price">1 999 ₽ <span class="game-old-price">2 999 ₽</span></div>
+                    <div class="game-genre">RPG / Экшен</div>
                 </div>
             </a>
 
-            <!-- Карточка 2: The Witcher 3 -->
-            <a href="https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/" target="_blank" class="game-card">
+            <!-- Игра 2 -->
+            <a href="https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/" target="_blank" class="game-card" data-genre="rpg">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg" alt="The Witcher 3" class="game-img">
                 <div class="game-info">
                     <div class="game-title">The Witcher 3: Wild Hunt</div>
                     <div class="game-price">999 ₽ <span class="game-old-price">1 499 ₽</span></div>
+                    <div class="game-genre">RPG</div>
                 </div>
             </a>
 
-            <!-- Карточка 3: Red Dead Redemption 2 -->
-            <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" target="_blank" class="game-card">
+            <!-- Игра 3 -->
+            <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" target="_blank" class="game-card" data-genre="action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="game-img">
                 <div class="game-info">
                     <div class="game-title">Red Dead Redemption 2</div>
                     <div class="game-price">2 499 ₽ <span class="game-old-price">3 999 ₽</span></div>
+                    <div class="game-genre">Экшен</div>
                 </div>
             </a>
 
-            <!-- Карточка 4: Elden Ring -->
-            <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="game-card">
+            <!-- Игра 4 -->
+            <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" class="game-card" data-genre="rpg action">
                 <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring" class="game-img">
                 <div class="game-info">
                     <div class="game-title">ELDEN RING</div>
                     <div class="game-price">2 799 ₽ <span class="game-old-price">4 999 ₽</span></div>
+                    <div class="game-genre">RPG / Экшен</div>
+                </div>
+            </a>
+
+            <!-- Игра 5 -->
+            <a href="https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/" target="_blank" class="game-card" data-genre="strategy">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/289070/header.jpg" alt="Civilization VI" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Sid Meier's Civilization VI</div>
+                    <div class="game-price">499 ₽ <span class="game-old-price">1 999 ₽</span></div>
+                    <div class="game-genre">Стратегия</div>
+                </div>
+            </a>
+
+            <!-- Игра 6 -->
+            <a href="https://store.steampowered.com/app/588650/Dead_Cells/" target="_blank" class="game-card" data-genre="indie action">
+                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg" alt="Dead Cells" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Dead Cells</div>
+                    <div class="game-price">399 ₽ <span class="game-old-price">799 ₽</span></div>
+                    <div class="game-genre">Инди / Экшен</div>
                 </div>
             </a>
         </section>
-
-    <!-- Модальное окно Входа -->
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
-            <h2>Вход</h2>
-            <form onsubmit="event.preventDefault(); alert('Вход пока в разработке!'); closeModal('loginModal');">
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Пароль" required>
-                <button type="submit" class="btn-submit-login">Войти</button>
-            </form>
-        </div>
     </div>
 
-    <!-- Модальное окно Регистрации -->
-    <div id="regModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('regModal')">&times;</span>
-            <h2>Регистрация</h2>
-            <form onsubmit="event.preventDefault(); alert('Регистрация пока в разработке!'); closeModal('regModal');">
-                <input type="text" placeholder="Имя пользователя" required>
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Пароль" required>
-                <button type="submit" class="btn-submit-reg">Зарегистрироваться</button>
-            </form>
-        </div>
-    </div>
     <script>
-        function openModal(id) {
-            document.getElementById(id).classList.add('active');
-        }
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-        // Закрытие при клике вне окна
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.classList.remove('active');
-            }
+        function filterGames(genre, btn) {
+            // Обновляем активную кнопку
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Показываем/скрываем карточки
+            document.querySelectorAll('.game-card').forEach(card => {
+                if (genre === 'all' || card.dataset.genre.includes(genre)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         }
     </script>
-        
+
 </body>
 </html>
