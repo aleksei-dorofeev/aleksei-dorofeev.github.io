@@ -166,6 +166,7 @@
         }
         .close-btn:hover { color: #fff; }
     </style>
+
 </head>
 <body>
 
@@ -264,6 +265,20 @@
             </form>
         </div>
     </div>
-
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        // Закрытие при клике вне окна
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+        
 </body>
 </html>
