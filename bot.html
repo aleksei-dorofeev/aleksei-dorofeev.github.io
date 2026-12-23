@@ -9,23 +9,39 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; line-height: 1.6; padding: 20px; }
 
-        .container { max-width: 800px; margin: 0 auto; }
+        .container { max-width: 900px; margin: 0 auto; }
         .back-link { display: inline-block; margin-bottom: 20px; color: #ff9800; text-decoration: none; font-weight: 600; }
         .back-link:hover { text-decoration: underline; }
 
         h1 { font-size: 32px; margin-bottom: 10px; color: #fff; }
         .subtitle { font-size: 18px; color: #aaa; margin-bottom: 30px; }
 
-        /* Блок имитации чата */
-        .chat-demo { background: #1e1e1e; border: 1px solid #333; border-radius: 15px; padding: 20px; max-width: 400px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        /* Обертка для чата и скриншота */
+        .demo-wrapper { display: flex; gap: 30px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 40px; }
+
+        /* Блок имитации чата с анимацией */
+        .chat-demo { background: #1e1e1e; border: 1px solid #333; border-radius: 15px; padding: 20px; max-width: 400px; flex: 1 1 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
         .chat-header { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
         .chat-header .avatar { width: 40px; height: 40px; background: #2196f3; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 10px; }
         .chat-header .name { font-weight: 700; font-size: 16px; }
         
-        .message { background: #2b5278; padding: 10px 15px; border-radius: 12px 12px 12px 0; margin-bottom: 10px; max-width: 85%; font-size: 14px; color: #fff; }
+        .message { background: #2b5278; padding: 10px 15px; border-radius: 12px 12px 12px 0; margin-bottom: 10px; max-width: 85%; font-size: 14px; color: #fff; opacity: 0; transform: translateY(10px); animation: slideIn 0.5s forwards; }
         .message.alt { background: #333; margin-left: auto; border-radius: 12px 12px 0 12px; }
+        .message:nth-child(2) { animation-delay: 0.5s; }
+        .message:nth-child(3) { animation-delay: 1.5s; }
+        .message:nth-child(4) { animation-delay: 2.5s; }
+        
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .price-tag { color: #4caf50; font-weight: 700; }
         .old-price { color: #aaa; text-decoration: line-through; font-size: 12px; margin-left: 5px; }
+
+        /* Блок реального скриншота */
+        .screenshot-box { flex: 1 1 300px; text-align: center; }
+        .screenshot-box img { max-width: 100%; border-radius: 15px; border: 2px solid #333; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .screenshot-caption { font-size: 12px; color: #777; margin-top: 8px; }
 
         /* Список возможностей */
         .features { list-style: none; margin-bottom: 30px; }
@@ -38,8 +54,9 @@
         .btn-secondary { display: inline-block; background: #333; color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600; transition: 0.2s; }
         .btn-secondary:hover { background: #444; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             h1 { font-size: 26px; }
+            .demo-wrapper { flex-direction: column; }
             .btn-big, .btn-secondary { display: block; text-align: center; margin-right: 0; }
         }
     </style>
@@ -52,22 +69,31 @@
         <h1>🤖 Steam Discount Bot</h1>
         <p class="subtitle">Узнавайте о скидках в Steam первым — прямо в Telegram!</p>
 
-        <!-- Имитация чата -->
-        <div class="chat-demo">
-            <div class="chat-header">
-                <div class="avatar">🤖</div>
-                <div class="name">Steam Discount Bot</div>
+        <div class="demo-wrapper">
+            <!-- Имитация чата с анимацией -->
+            <div class="chat-demo">
+                <div class="chat-header">
+                    <div class="avatar">🤖</div>
+                    <div class="name">Steam Discount Bot</div>
+                </div>
+                <div class="message">
+                    🔥 <strong>Скидка 75% на Cyberpunk 2077!</strong><br>
+                    Цена: <span class="price-tag">1 299 ₽</span> <span class="old-price">5 199 ₽</span><br>
+                    Успейте купить до конца недели!
+                </div>
+                <div class="message alt">
+                    Добавить игру в отслеживание?
+                </div>
+                <div class="message">
+                    ✅ Игра добавлена в список отслеживания!
+                </div>
             </div>
-            <div class="message">
-                🔥 <strong>Скидка 75% на Cyberpunk 2077!</strong><br>
-                Цена: <span class="price-tag">1 299 ₽</span> <span class="old-price">5 199 ₽</span><br>
-                Успейте купить до конца недели!
-            </div>
-            <div class="message alt">
-                Добавить игру в отслеживание?
-            </div>
-            <div class="message">
-                ✅ Игра добавлена в список отслеживания!
+
+            <!-- Реальный скриншот -->
+            <div class="screenshot-box">
+                <!-- Замените bot-screenshot.jpg на имя вашего файла -->
+                <img src="bot-screenshot.jpg" alt="Скриншот работы бота в Telegram">
+                <div class="screenshot-caption">Реальный пример работы бота</div>
             </div>
         </div>
 
