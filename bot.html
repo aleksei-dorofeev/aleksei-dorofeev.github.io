@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Discount Bot — Telegram-бот для скидок</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; line-height: 1.6; padding: 20px; }
+
+        .container { max-width: 800px; margin: 0 auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #ff9800; text-decoration: none; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+
+        h1 { font-size: 32px; margin-bottom: 10px; color: #fff; }
+        .subtitle { font-size: 18px; color: #aaa; margin-bottom: 30px; }
+
+        /* Блок имитации чата */
+        .chat-demo { background: #1e1e1e; border: 1px solid #333; border-radius: 15px; padding: 20px; max-width: 400px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .chat-header { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .chat-header .avatar { width: 40px; height: 40px; background: #2196f3; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 10px; }
+        .chat-header .name { font-weight: 700; font-size: 16px; }
+        
+        .message { background: #2b5278; padding: 10px 15px; border-radius: 12px 12px 12px 0; margin-bottom: 10px; max-width: 85%; font-size: 14px; color: #fff; }
+        .message.alt { background: #333; margin-left: auto; border-radius: 12px 12px 0 12px; }
+        .price-tag { color: #4caf50; font-weight: 700; }
+        .old-price { color: #aaa; text-decoration: line-through; font-size: 12px; margin-left: 5px; }
+
+        /* Список возможностей */
+        .features { list-style: none; margin-bottom: 30px; }
+        .features li { margin-bottom: 12px; padding-left: 25px; position: relative; font-size: 16px; }
+        .features li::before { content: "✔"; position: absolute; left: 0; color: #4caf50; font-weight: 700; }
+
+        /* Кнопки */
+        .btn-big { display: inline-block; background: #0088cc; color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-size: 18px; font-weight: 700; transition: 0.2s; margin-right: 15px; margin-bottom: 10px; }
+        .btn-big:hover { background: #0077b3; transform: translateY(-2px); }
+        .btn-secondary { display: inline-block; background: #333; color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 600; transition: 0.2s; }
+        .btn-secondary:hover { background: #444; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 26px; }
+            .btn-big, .btn-secondary { display: block; text-align: center; margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← На главную (GameSALE)</a>
+
+        <h1>🤖 Steam Discount Bot</h1>
+        <p class="subtitle">Узнавайте о скидках в Steam первым — прямо в Telegram!</p>
+
+        <!-- Имитация чата -->
+        <div class="chat-demo">
+            <div class="chat-header">
+                <div class="avatar">🤖</div>
+                <div class="name">Steam Discount Bot</div>
+            </div>
+            <div class="message">
+                🔥 <strong>Скидка 75% на Cyberpunk 2077!</strong><br>
+                Цена: <span class="price-tag">1 299 ₽</span> <span class="old-price">5 199 ₽</span><br>
+                Успейте купить до конца недели!
+            </div>
+            <div class="message alt">
+                Добавить игру в отслеживание?
+            </div>
+            <div class="message">
+                ✅ Игра добавлена в список отслеживания!
+            </div>
+        </div>
+
+        <h2>Что умеет бот:</h2>
+        <ul class="features">
+            <li>Отслеживает цены в Steam в реальном времени</li>
+            <li>Присылает уведомление, когда цена падает ниже заданной</li>
+            <li>Показывает историю цен за последние 30 дней</li>
+            <li>Позволяет вести список желаемых игр</li>
+            <li>Работает 24/7 без выходных</li>
+        </ul>
+
+        <a href="https://t.me/aleksei_steam_bot" target="_blank" class="btn-big">🚀 Попробовать бота в Telegram</a>
+        <a href="https://github.com/aleksei-dorofeev" target="_blank" class="btn-secondary">Исходный код на GitHub</a>
+    </div>
+
+</body>
+</html>
